@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Солнечная система — Three.js</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/src/style.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/node_modules/three/build/three.module.js",
+      "three/addons/": "/node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+  <body>
+    <main id="app">
+      <div id="scene" aria-label="Трёхмерная модель Солнечной системы"></div>
+
+      <header class="title">
+        <h1>Солнечная система</h1>
+        <p>Модельная дата: <span id="sim-time">0 сут</span></p>
+      </header>
+
+      <nav id="planet-list" class="planet-list" aria-label="Выбор небесного тела"></nav>
+
+      <aside id="info" class="panel info" hidden aria-live="polite">
+        <button id="info-close" class="close" type="button" aria-label="Закрыть">×</button>
+        <h2 id="info-name"></h2>
+        <p id="info-description"></p>
+        <dl id="info-table"></dl>
+      </aside>
+
+      <section class="panel controls" aria-label="Управление анимацией">
+        <div class="row">
+          <button id="btn-play" type="button">▶ Пуск</button>
+          <button id="btn-pause" type="button">❚❚ Пауза</button>
+          <button id="btn-reset" type="button">⟲ Сброс камеры</button>
+        </div>
+        <label class="speed">
+          <span>Скорость</span>
+          <input id="speed" type="range" min="0" max="20" step="0.5" value="1" />
+          <output id="speed-value">×1</output>
+        </label>
+        <div class="row toggles">
+          <label><input id="toggle-orbits" type="checkbox" checked /> Орбиты</label>
+          <label><input id="toggle-labels" type="checkbox" checked /> Подписи</label>
+          <label><input id="toggle-stats" type="checkbox" /> FPS</label>
+          <button id="btn-measure" type="button">Замер 10 с</button>
+        </div>
+        <output id="measure-result" class="measure"></output>
+        <p class="note">Размеры и расстояния показаны не в масштабе.</p>
+      </section>
+
+      <div id="error" class="panel error" role="alert" hidden></div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
